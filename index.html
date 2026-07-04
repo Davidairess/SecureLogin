@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureLogin | Sistema de Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button class="theme-toggle" onclick="alternarTema()">🌙</button>
+
+  <main class="container">
+
+    <section class="card" id="loginArea">
+      <h1>SecureLogin</h1>
+      <p>Acesse sua conta</p>
+
+      <input type="email" id="loginEmail" placeholder="E-mail">
+      <input type="password" id="loginSenha" placeholder="Senha">
+
+      <label class="checkbox">
+        <input type="checkbox" onclick="mostrarSenhaLogin()">
+        Mostrar senha
+      </label>
+
+      <button onclick="login()">Entrar</button>
+      <button class="link-btn" onclick="mostrarRecuperacao()">Esqueci minha senha</button>
+
+      <span>Não tem conta?</span>
+      <button class="link-btn" onclick="mostrarCadastro()">Criar conta</button>
+
+      <p id="mensagemLogin"></p>
+    </section>
+
+    <section class="card hidden" id="cadastroArea">
+      <h1>Criar conta</h1>
+      <p>Cadastre-se gratuitamente</p>
+
+      <input type="text" id="cadastroNome" placeholder="Nome completo">
+      <input type="email" id="cadastroEmail" placeholder="E-mail">
+      <input type="password" id="cadastroSenha" placeholder="Senha">
+
+      <label class="checkbox">
+        <input type="checkbox" onclick="mostrarSenhaCadastro()">
+        Mostrar senha
+      </label>
+
+      <button onclick="cadastrar()">Cadastrar</button>
+
+      <span>Já tem conta?</span>
+      <button class="link-btn" onclick="mostrarLogin()">Entrar</button>
+
+      <p id="mensagemCadastro"></p>
+    </section>
+
+    <section class="card hidden" id="recuperacaoArea">
+      <h1>Recuperar senha</h1>
+      <p>Digite seu e-mail cadastrado</p>
+
+      <input type="email" id="recuperarEmail" placeholder="E-mail">
+      <input type="password" id="novaSenha" placeholder="Nova senha">
+      <input type="password" id="confirmarNovaSenha" placeholder="Confirmar nova senha">
+
+      <button onclick="alterarSenha()">Alterar senha</button>
+
+      <span>Lembrou a senha?</span>
+      <button class="link-btn" onclick="mostrarLogin()">Voltar ao login</button>
+
+      <p id="mensagemRecuperacao"></p>
+    </section>
+
+    <section class="card hidden" id="dashboardArea">
+      <h1 id="tituloDashboard">Bem-vindo!</h1>
+      <p id="usuarioLogado"></p>
+
+      <div class="profile">
+        <div class="avatar" id="avatarPreview">👤</div>
+
+        <label class="upload-btn">
+          Alterar foto
+          <input type="file" id="fotoPerfil" accept="image/*" onchange="alterarFoto()">
+        </label>
+      </div>
+
+      <div class="dashboard-box">
+        <h2>Dados da conta</h2>
+
+        <p><strong>Nome:</strong> <span id="dashNome"></span></p>
+        <p><strong>E-mail:</strong> <span id="dashEmail"></span></p>
+        <p><strong>Data de cadastro:</strong> <span id="dashCadastro"></span></p>
+        <p><strong>Último login:</strong> <span id="dashUltimoLogin"></span></p>
+      </div>
+
+      <div class="dashboard-box">
+        <button onclick="toggleSenha()">
+          🔐 Alterar senha
+        </button>
+
+        <div id="areaSenha" class="hidden">
+  <input type="password" id="senhaAtual" placeholder="Senha atual">
+  <input type="password" id="novaSenhaDashboard" placeholder="Nova senha">
+  <input type="password" id="confirmarSenhaDashboard" placeholder="Confirmar nova senha">
+
+  <button onclick="alterarSenhaLogado()">Salvar nova senha</button>
+</div>
+
+<p id="mensagemAlterarSenha"></p>
+    <button class="delete-btn" onclick="excluirConta()">
+  🗑️ Excluir minha conta
+</button>
+
+      <button onclick="sair()">Sair</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
